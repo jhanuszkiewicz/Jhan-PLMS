@@ -1,0 +1,7 @@
+id: homogeneous_system_2x2
+rev: 1
+concepts: [linear_systems]
+action: Rozwiązać jednorodny układ 2×2 rzędu 1 i podać bazę zbioru rozwiązań
+scope: rzeczywiste współczynniki, układ sprowadzony do jednego równania $ax+by=0$
+conditions: bez narzędzi obliczeniowych
+success_criterion: Poprawny opis zbioru rozwiązań $\{t\,w \mid t\in\mathbb R\}$ i niezerowy wektor bazowy $w$, który spełnia równanie

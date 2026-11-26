@@ -1,0 +1,25 @@
+id: tc_eigenspace_c
+rev: 1
+title: Przestrzeń własna macierzy C dla λ=2
+prompt: |
+  Dla $C=\begin{pmatrix}5&2\\3&4\end{pmatrix}$ i $\lambda=2$ zapisz układ $(C-2I)v=0$,
+  rozwiąż go i uzasadnij wybór bazy.
+allowed_help: [hint]
+diagnostic_target: eigenspace_basis_2x2
+criteria:
+  - id: C1
+    competency: eigenspace_basis_2x2
+    description: Zapis układu $(C-2I)v=0$ i sprowadzenie go do jednego równania
+    accept: $3x+2y=0$ lub równanie równoważne
+  - id: C2
+    competency: eigenspace_basis_2x2
+    description: Rozwiązanie układu, wyznaczenie i uzasadnienie bazy
+    accept: Dowolny niezerowy wektor proporcjonalny do $(2,-3)^\top$, z uzasadnieniem jednowymiarowości
+methods:
+  - id: kernel
+    description: Rozwiązanie układu jednorodnego
+    requires: [eigenspace_basis_2x2]
+reference_solution: |
+  $C-2I=\begin{pmatrix}3&2\\3&2\end{pmatrix}$, rząd 1, więc $3x+2y=0$.
+  Baza $\{(2,-3)^\top\}$.
+source: docs/ONTOLOGY.md, kolejny krok w scenariuszu pierwszej wersji

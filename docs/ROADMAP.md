@@ -25,15 +25,19 @@ Osobisty system nauki, który:
 ### Etap 0 — repozytorium
 - [x] Repo `Jhan-PLMS` na GitHubie, `CLAUDE.md` z odnośnikiem do mapy w ClaudeVault.
 - [x] `docs/ONTOLOGY.md` i ten plan.
+- [x] Dane ucznia poza publicznym repo: `$PLMS_DATA`, domyślnie `~/edu/plms-data`.
 - [ ] Decyzja o danych z dawnego projektu ALS (`~/edu/adv_learning_system`): mapa AL2 (31 umiejętności), `srs.py`, obserwacja `al.span`.
 
 ### Etap 1 — schemat danych i narzędzie zapisu
-- [ ] Schemat: pojęcie, kompetencja, zadanie (z rubryką i metodami), próba (zdarzenia), obserwacja, ocena kompetencji, typowy błąd.
-- [ ] Relacje: „podstawa do” (zwykła/ścisła), „pomaga”, przynależność do działu; każda z zakresem i źródłem.
-- [ ] Przykład testowy: scenariusz $T_E$ z ONTOLOGY.md zapisany jako dane.
-- [ ] Narzędzie (CLI lub rozszerzenie Pi): zapis próby, podpowiedzi i obserwacji, walidacja, polecenie „co dalej”.
+- [x] Schemat ([SCHEMA.md](SCHEMA.md)): pojęcie, kompetencja, zadanie (z rubryką i metodami), próba (zdarzenia), obserwacja, typowy błąd; ocena kompetencji wyliczana.
+- [x] Relacje: `builds_on` (zwykła/ścisła), `helped_by`, przynależność do działu; każda z uzasadnieniem i źródłem.
+- [x] Katalog diagonalizacji 2×2: 5 pojęć, 5 kompetencji, zadania $T_0$, $T_E$, $T_M$, $T_A$, $T_C$.
+- [x] Przykład: scenariusz $T_E$ ([examples/te_scenario.sh](../examples/te_scenario.sh)) i testy.
+- [x] CLI `plms` (Python): zapis próby, odpowiedzi, wskazówki i obserwacji, rewizje, walidacja, `status`, `next`, `graph`.
+- [x] Kryterium odbioru z etapu 2 sprawdzone na danych syntetycznych (`plms next` w nowej sesji).
 
 ### Etap 2 — tutor w Pi
+- [ ] Protokół tutora (skill): kiedy `start`, `response`, `hint`, `observe`, `recommend`; odczyt `next` na początku sesji.
 - [ ] Podpięcie `quiz`, `md-log` i skilla `teach` z [amosblomqvist/learn](https://github.com/amosblomqvist/learn), dostosowanych do zapisu prób.
 - [ ] Zadania otwarte oceniane według rubryki, z zapisem odpowiedzi przed i po podpowiedzi.
 - [ ] Wyniki quizów automatycznie zapisywane jako obserwacje.
@@ -57,7 +61,7 @@ Osobisty system nauki, który:
 
 ## Otwarte pytania
 
-- Format plików danych (YAML/JSON/JSONL) i układ katalogów.
-- Narzędzie zapisu: skrypt Python czy rozszerzenie Pi w TypeScript.
+- Czy `~/edu/plms-data` ma być prywatnym repo git (historia i kopia zapasowa)?
+- Jak tutor w Pi ma wywoływać `plms`: przez bash czy cienkie rozszerzenie z narzędziami.
 - Progi opanowania i siła dowodu po różnych podpowiedziach — do ustalenia na danych z pilotażu.
 - Skąd brać zadania: materiały z zajęć, warianty parametryczne, generowanie przez AI.

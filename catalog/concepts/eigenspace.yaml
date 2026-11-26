@@ -1,0 +1,20 @@
+id: eigenspace
+rev: 1
+name: Przestrzeń własna
+aliases: [eigenspace, podprzestrzeń własna]
+definition: |
+  Dla wartości własnej $\lambda$ macierzy $A$: $\ker(A-\lambda I)$, czyli wektory
+  własne dla $\lambda$ razem z wektorem zerowym.
+modules: [algebra_liniowa]
+relations:
+  - type: builds_on
+    target: linear_systems
+    strict: false
+    scope: macierze 2×2
+    rationale: Wyznaczenie przestrzeni własnej sprowadza się do rozwiązania układu jednorodnego $(A-\lambda I)v=0$.
+    source: docs/ONTOLOGY.md, scenariusz pierwszej wersji
+  - type: builds_on
+    target: eigenvector
+    strict: false
+    rationale: Przestrzeń własna jest zbiorem wektorów własnych dla jednej wartości (z zerem).
+    source: definicja

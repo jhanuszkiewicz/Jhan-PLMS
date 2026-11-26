@@ -1,0 +1,7 @@
+id: eigenvalues_charpoly_2x2
+rev: 1
+concepts: [characteristic_polynomial]
+action: Wyznaczyć wartości własne macierzy 2×2 jako pierwiastki wielomianu charakterystycznego
+scope: rzeczywiste macierze 2×2 o rzeczywistych wartościach własnych
+conditions: bez narzędzi obliczeniowych
+success_criterion: Poprawny $\det(A-\lambda I)$ i wszystkie jego pierwiastki

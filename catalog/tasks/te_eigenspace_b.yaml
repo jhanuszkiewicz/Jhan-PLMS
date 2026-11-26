@@ -1,0 +1,25 @@
+id: te_eigenspace_b
+rev: 1
+title: Przestrzeń własna macierzy B dla λ=2
+prompt: |
+  Dla $B=\begin{pmatrix}3&1\\2&4\end{pmatrix}$ i $\lambda=2$ zapisz i rozwiąż układ
+  $(B-2I)v=0$. Podaj bazę przestrzeni własnej i uzasadnij jej wymiar.
+allowed_help: [hint]
+diagnostic_target: eigenspace_basis_2x2
+criteria:
+  - id: E1
+    competency: eigenspace_basis_2x2
+    description: Zapis układu $(B-2I)v=0$ i sprowadzenie go do jednego równania
+    accept: $x+y=0$ lub równanie równoważne
+  - id: E2
+    competency: eigenspace_basis_2x2
+    description: Wyznaczenie i uzasadnienie bazy
+    accept: Dowolny niezerowy wektor proporcjonalny do $(1,-1)^\top$, z uzasadnieniem jednowymiarowości (rząd $B-2I$ równy 1)
+methods:
+  - id: kernel
+    description: Rozwiązanie układu jednorodnego
+    requires: [eigenspace_basis_2x2]
+reference_solution: |
+  $B-2I=\begin{pmatrix}1&1\\2&2\end{pmatrix}$, rząd 1, więc $x+y=0$ i $x=-y$.
+  Przestrzeń własna $\{t(1,-1)^\top : t\in\mathbb R\}$, baza $\{(1,-1)^\top\}$.
+source: docs/ONTOLOGY.md, próba T_E

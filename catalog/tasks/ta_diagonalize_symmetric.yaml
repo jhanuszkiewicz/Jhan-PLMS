@@ -1,0 +1,35 @@
+id: ta_diagonalize_symmetric
+rev: 1
+title: Diagonalizacja dowolną metodą
+prompt: |
+  Zdiagonalizuj $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ dowolną metodą.
+allowed_help: [hint]
+diagnostic_target: null
+criteria:
+  - id: A1
+    by_method:
+      charpoly: eigenvalues_charpoly_2x2
+      guess_verify: eigenvector_check
+    description: Poprawne wartości własne $3$ i $1$
+    accept: Obie wartości, uzyskane i uzasadnione wybraną metodą
+  - id: A2
+    by_method:
+      charpoly: eigenspace_basis_2x2
+      guess_verify: eigenvector_check
+    description: Wektory własne i ich niezależność
+    accept: Wektory proporcjonalne do $(1,1)^\top$ i $(1,-1)^\top$, pokazana niezależność
+  - id: A3
+    competency: assemble_pd
+    description: Zestawienie $P$, $D$ i sprawdzenie $AP=PD$
+    accept: Kolumny $P$ zgodne z kolejnością w $D$; zamiana obu kolumn wraz z wartościami też poprawna
+methods:
+  - id: charpoly
+    description: Pierwiastki wielomianu charakterystycznego, potem jądra $A-\lambda I$
+    requires: [eigenvalues_charpoly_2x2, eigenspace_basis_2x2, assemble_pd]
+  - id: guess_verify
+    description: Rozpoznanie kierunków z postaci macierzy, sprawdzenie mnożeniem i niezależności
+    requires: [eigenvector_check, assemble_pd]
+reference_solution: |
+  $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $D=\operatorname{diag}(3,1)$,
+  $AP=PD=\begin{pmatrix}3&1\\3&-1\end{pmatrix}$, $\det P=-2$.
+source: docs/ONTOLOGY.md, wariant T_A

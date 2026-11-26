@@ -1,0 +1,8 @@
+id: eigenvector
+rev: 1
+name: Wektor własny
+aliases: [eigenvector, para własna]
+definition: |
+  Niezerowy wektor $v$, dla którego $Av=\lambda v$ dla pewnego skalara $\lambda$
+  (wartości własnej).
+modules: [algebra_liniowa, informatyka_kwantowa]

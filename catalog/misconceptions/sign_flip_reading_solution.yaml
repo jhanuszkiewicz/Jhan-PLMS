@@ -1,0 +1,8 @@
+id: sign_flip_reading_solution
+rev: 1
+name: Zgubiony znak przy odczycie rozwiązania
+description: |
+  Z poprawnie zapisanego równania $x+y=0$ odczytuje $x=y$ zamiast $x=-y$
+  i podaje wektor, który równania nie spełnia.
+competencies: [homogeneous_system_2x2, eigenspace_basis_2x2]
+probe: Poproś o podstawienie podanego wektora do równania.

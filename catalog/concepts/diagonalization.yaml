@@ -1,0 +1,19 @@
+id: diagonalization
+rev: 1
+name: Diagonalizacja
+aliases: [diagonalizacja macierzy, diagonalization]
+definition: |
+  Przedstawienie $A=PDP^{-1}$, gdzie $D$ jest diagonalna, a kolumny odwracalnej
+  $P$ to wektory własne odpowiadające kolejnym wartościom na przekątnej $D$.
+modules: [algebra_liniowa]
+relations:
+  - type: builds_on
+    target: eigenspace
+    strict: false
+    scope: macierze 2×2
+    rationale: Kolumny $P$ wybieramy z baz przestrzeni własnych.
+    source: docs/ONTOLOGY.md, scenariusz pierwszej wersji
+  - type: helped_by
+    target: characteristic_polynomial
+    rationale: Typowa droga do wartości własnych, ale nie jedyna (zob. zadanie ta_diagonalize_symmetric).
+    source: docs/ONTOLOGY.md, wariant T_A

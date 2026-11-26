@@ -1,0 +1,13 @@
+id: eigenspace_basis_2x2
+rev: 1
+concepts: [eigenspace]
+action: Dla podanej wartości własnej wyznaczyć bazę przestrzeni własnej
+scope: rzeczywiste macierze 2×2, wartość własna podana, przestrzeń jednowymiarowa
+conditions: bez narzędzi obliczeniowych
+success_criterion: Zapis układu $(A-\lambda I)v=0$, poprawna baza jego jądra i uzasadnienie wymiaru
+relations:
+  - type: builds_on
+    target: homogeneous_system_2x2
+    strict: false
+    rationale: Po zapisaniu $(A-\lambda I)v=0$ pozostaje rozwiązać układ jednorodny.
+    source: docs/ONTOLOGY.md, kompetencja E

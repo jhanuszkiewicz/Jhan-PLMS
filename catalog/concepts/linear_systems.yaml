@@ -1,0 +1,8 @@
+id: linear_systems
+rev: 1
+name: Układy równań liniowych
+aliases: [układ liniowy, linear system]
+definition: |
+  Układ równań postaci $Ax=b$. Gdy $b=0$, układ jest jednorodny, a jego zbiór
+  rozwiązań to jądro $\ker A$.
+modules: [algebra_liniowa]

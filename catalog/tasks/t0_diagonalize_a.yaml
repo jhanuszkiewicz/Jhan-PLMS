@@ -1,0 +1,32 @@
+id: t0_diagonalize_a
+rev: 1
+title: Diagonalizacja przy podanych wartościach własnych
+prompt: |
+  Zdiagonalizuj $A=\begin{pmatrix}4&1\\-2&1\end{pmatrix}$, wiedząc, że jej wartości
+  własne to $2$ i $3$: wyznacz przestrzenie własne i zestaw $P$, $D$.
+allowed_help: [hint]
+diagnostic_target: null
+criteria:
+  - id: O1
+    competency: eigenspace_basis_2x2
+    description: Baza przestrzeni własnej dla $\lambda=2$
+    accept: Wektor proporcjonalny do $(1,-2)^\top$
+  - id: O2
+    competency: eigenspace_basis_2x2
+    description: Baza przestrzeni własnej dla $\lambda=3$
+    accept: Wektor proporcjonalny do $(1,-1)^\top$
+  - id: O3
+    competency: assemble_pd
+    description: Zestawienie $P$ i $D$ zgodnie z parami własnymi
+    accept: Kolumny $P$ odpowiadają kolejnym wartościom w $D$
+methods:
+  - id: kernels_then_assemble
+    description: Rozwiązanie układów dla obu wartości i zestawienie wyniku
+    requires: [eigenspace_basis_2x2, assemble_pd]
+reference_solution: |
+  $v_2=(1,-2)^\top$, $v_3=(1,-1)^\top$, $P=\begin{pmatrix}1&1\\-2&-1\end{pmatrix}$,
+  $D=\operatorname{diag}(2,3)$.
+notes: |
+  Sam błędny wynik nie rozróżnia trudności z eigenspace_basis_2x2 i assemble_pd;
+  rozróżniają je zadania te_eigenspace_b i tm_assemble_pd.
+source: docs/ONTOLOGY.md, zadanie T_0

@@ -1,0 +1,26 @@
+id: tm_assemble_pd
+rev: 1
+title: Zestawienie P i D przy narzuconej kolejności
+prompt: |
+  Pary własne macierzy $A=\begin{pmatrix}11&-12\\6&-7\end{pmatrix}$ to
+  $5,(2,1)^\top$ i $-1,(1,1)^\top$. Dla narzuconego $D=\operatorname{diag}(-1,5)$
+  ułóż $P$ i uzasadnij $AP=PD$.
+allowed_help: [hint]
+diagnostic_target: assemble_pd
+criteria:
+  - id: M1
+    competency: assemble_pd
+    description: Kolumny $P$ ustawione zgodnie z kolejnością w $D$
+    accept: Kolumny kolejno proporcjonalne do $(1,1)^\top$ i $(2,1)^\top$
+  - id: M2
+    competency: assemble_pd
+    description: Uzasadnienie $AP=PD$
+    accept: Równość kolumna po kolumnie, $Ap_j=D_{jj}p_j$
+methods:
+  - id: columnwise
+    description: Ułożenie kolumn według $D$ i sprawdzenie kolumna po kolumnie
+    requires: [assemble_pd]
+reference_solution: |
+  $P=\begin{pmatrix}1&2\\1&1\end{pmatrix}$. Pierwsza kolumna: $A(1,1)^\top=-(1,1)^\top$,
+  druga: $A(2,1)^\top=5(2,1)^\top$, więc $AP=PD$.
+source: docs/ONTOLOGY.md, próba T_M

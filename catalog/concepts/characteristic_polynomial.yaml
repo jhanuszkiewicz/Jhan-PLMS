@@ -1,0 +1,13 @@
+id: characteristic_polynomial
+rev: 1
+name: Wielomian charakterystyczny
+aliases: [characteristic polynomial]
+definition: |
+  $p_A(\lambda)=\det(A-\lambda I)$. Jego pierwiastki to wartości własne $A$.
+modules: [algebra_liniowa]
+relations:
+  - type: builds_on
+    target: eigenvector
+    strict: false
+    rationale: Pierwiastki wielomianu to dokładnie te $\lambda$, dla których istnieje wektor własny.
+    source: definicja

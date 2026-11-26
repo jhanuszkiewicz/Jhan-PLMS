@@ -1,0 +1,7 @@
+id: assemble_pd
+rev: 1
+concepts: [diagonalization]
+action: Zestawić dostarczone pary własne w macierze $P$ i $D$ tak, aby $AP=PD$, i uzasadnić tę równość
+scope: macierze 2×2, pary własne podane, kolejność w $D$ może być narzucona
+conditions: bez narzędzi obliczeniowych
+success_criterion: Kolumna $j$ macierzy $P$ jest wektorem własnym dla $D_{jj}$; uzasadnienie przez równania $Ap_j=D_{jj}p_j$

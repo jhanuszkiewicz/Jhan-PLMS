@@ -1,0 +1,7 @@
+id: eigenvector_check
+rev: 1
+concepts: [eigenvector]
+action: Sprawdzić mnożeniem, czy wektor jest własny, i odczytać jego wartość własną
+scope: macierze 2×2, wektor podany lub odgadnięty z postaci macierzy
+conditions: bez narzędzi obliczeniowych
+success_criterion: Obliczone $Av$ i poprawny wniosek, czy $Av=\lambda v$ oraz dla jakiej $\lambda$
