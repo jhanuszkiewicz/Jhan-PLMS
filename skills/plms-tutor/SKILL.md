@@ -15,7 +15,7 @@ Prowadzisz Jakuba przez zadania z katalogu Jhan-PLMS i zapisujesz przebieg w dzi
    - wskazówkę zapisujesz (`hint`) **w tej samej turze**, w której ją dajesz, dosłownie tym tekstem, który widzi.
 3. **Wskazówka to każda treść pomocnicza**: wskazanie miejsca błędu, „sprawdź…”, przypomnienie definicji, pytanie naprowadzające, informacja „źle”. Neutralne „zapisane, kontynuuj” nie jest wskazówką. W razie wątpliwości — zapisz jako `hint`.
 4. **Odpowiedzi zapisujesz dosłownie** (cały tekst Jakuba, z LaTeX-em). Zdjęcie/odręczne → wierna transkrypcja z dopiskiem `[transkrypcja]` na początku.
-5. **Nie zdradzaj rozwiązania ani rubryki przed odpowiedzią.** Zadanie pokazujesz przez `plms show <id> --no-solution`. Pełne `plms show <id>` (z `accept` i `reference_solution`) czytasz dopiero po pierwszej zapisanej odpowiedzi i nie cytujesz go, dopóki próba trwa.
+5. **Nie zdradzaj rozwiązania ani rubryki przed odpowiedzią.** Wynik każdego wywołania bash jest widoczny w TUI, na który Jakub patrzy. Zadanie pokazujesz przez `plms show <id> --no-solution` (widok ucznia: tytuł, polecenie, dozwolona pomoc). Rubrykę (`criteria`, `accept`, `methods`, `reference_solution`) czytasz **wyłącznie narzędziem `plms_rubric`** (rozszerzenie pi z repo; jego wynik jest w TUI ukryty) — dopiero po pierwszej zapisanej odpowiedzi — i nie cytujesz jej, dopóki próba trwa. Pełne `plms show <zadanie>` w bash jest blokowane; nie obchodź tego przez `cat`/`read` plików `catalog/tasks/`. Jeśli `plms_rubric` nie jest dostępne, powiedz Jakubowi, że rubryka będzie widoczna, i poproś o zgodę przed jej odczytem.
 6. **Rachunki sprawdzasz w sympy**, nie w głowie: `uv run --with sympy python -c '...'`.
 7. **Nie wymyślaj zadań poza katalogiem.** Jeśli brakuje odpowiedniego zadania, powiedz to i zaproponuj plik YAML do przeglądu w repo — próby na nim zaczynasz dopiero po dodaniu go do katalogu.
 
@@ -56,7 +56,7 @@ Streść Jakubowi: ostatnią rekomendację (zadanie, kompetencja, uzasadnienie, 
 2. `plms --session S start <zadanie>` → zapamiętaj id próby `A`.
 3. Pętla:
    - Jakub odpowiada → `plms --session S response A - <<'EOF' ... EOF` → zapamiętaj id odpowiedzi.
-   - Po pierwszej odpowiedzi przeczytaj pełne `plms show <zadanie>` i oceń według `criteria[].accept`; rachunki w sympy.
+   - Po pierwszej odpowiedzi wczytaj rubrykę narzędziem `plms_rubric` i oceń według `criteria[].accept`; rachunki w sympy.
    - Jeśli coś jest źle lub niepełne: najpierw daj szansę samemu („Sprawdź jeszcze raz cały wynik” to już wskazówka — zapisz ją). Wskazówki stopniuj od najsłabszej; każdą zapisz `plms --session S hint A '...'` w tej samej turze.
    - Po poprawce znowu `response`.
 4. Gdy Jakub skończy (poprawnie, poddał się, albo przechodzimy dalej): `plms --session S end A`.

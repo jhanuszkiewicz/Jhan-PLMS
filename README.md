@@ -32,7 +32,10 @@ uv run plms graph
 ```bash
 uv tool install --editable .                               # `plms` on PATH, uses this repo's catalog
 ln -s "$PWD/skills/plms-tutor" ~/.pi/agent/skills/plms-tutor
+ln -s "$PWD/pi/extensions/plms-rubric.ts" ~/.pi/agent/extensions/plms-rubric.ts
 ```
+
+The `plms-rubric` extension gives the tutor a `plms_rubric` tool whose output (criteria, accept rules, reference solution) reaches the model but is hidden in the TUI, and blocks full `plms show <task>` in bash, so the rubric never appears on screen during an attempt.
 
 Then start Pi in any directory and ask for a PLMS session (or `/skill:plms-tutor`).
 

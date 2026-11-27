@@ -61,7 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("show", help="pokaż element katalogu")
     s.add_argument("id")
-    s.add_argument("--no-solution", action="store_true", help="ukryj rozwiązanie wzorcowe i kryteria akceptacji")
+    s.add_argument("--no-solution", action="store_true", help="widok ucznia: tylko tytuł, polecenie i dozwolona pomoc (bez kryteriów, metod i rozwiązania)")
     s.set_defaults(func=cmd_show)
 
     s = sub.add_parser("start", help="rozpocznij próbę zadania")
@@ -219,8 +219,9 @@ def cmd_show(args) -> int:
         raise CliError(f"nie ma elementu {args.id!r}")
     data = dict(e)
     if args.no_solution and cat.kinds[args.id] == "task":
-        data.pop("reference_solution", None)
-        data["criteria"] = [{k: v for k, v in c.items() if k != "accept"} for c in data.get("criteria") or []]
+        # Widok ucznia: wynik trafia do TUI, który Jakub widzi w trakcie próby, więc nic
+        # poza poleceniem — opisy kryteriów i metod też bywają wskazówką.
+        data = {k: data[k] for k in ("id", "title", "prompt", "allowed_help") if k in data}
     print(f"# {cat.kinds[args.id]}: {args.id}  ({cat.paths[args.id].relative_to(args.catalog.parent)})")
     print(yaml.dump(data, Dumper=_BlockDumper, allow_unicode=True, sort_keys=False, width=100).rstrip())
     return 0

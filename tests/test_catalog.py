@@ -96,3 +96,11 @@ def test_id_must_match_file_name(catalog_copy: Path):
     _edit(catalog_copy / "concepts" / "eigenspace.yaml", lambda d: d.update(id="other"))
     _, errors, _ = _validate(catalog_copy)
     assert any("must match file name" in e for e in errors)
+
+
+def test_student_view_hides_rubric_methods_and_solution(plms):
+    code, out, _ = plms("show", "ta_diagonalize_symmetric", "--no-solution")
+    assert code == 0
+    assert "Zdiagonalizuj" in out
+    for leak in ("criteria", "accept", "methods", "reference_solution", "description", "$3$"):
+        assert leak not in out, leak

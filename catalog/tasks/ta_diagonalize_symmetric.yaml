@@ -10,7 +10,7 @@ criteria:
     by_method:
       charpoly: eigenvalues_charpoly_2x2
       guess_verify: eigenvector_check
-    description: Poprawne wartości własne $3$ i $1$
+    description: Poprawne wartości własne
     accept: Obie wartości, uzyskane i uzasadnione wybraną metodą
   - id: A2
     by_method:
