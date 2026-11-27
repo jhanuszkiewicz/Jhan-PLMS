@@ -2,7 +2,7 @@
 
 My personal learning management system: a knowledge graph of concepts and competencies, evidence-based diagnosis of strengths and gaps, and practice through tasks, quizzes and spaced review.
 
-Status: stage 1 — data schema, sample catalog (2×2 diagonalization) and the `plms` CLI.
+Status: stage 2 — tutor protocol for Pi (`skills/plms-tutor/`) on top of the stage 1 schema, catalog and `plms` CLI.
 
 ## Docs (Polish)
 
@@ -26,5 +26,14 @@ uv run plms next
 uv run plms status --all
 uv run plms graph
 ```
+
+## Tutor in Pi
+
+```bash
+uv tool install --editable .                               # `plms` on PATH, uses this repo's catalog
+ln -s "$PWD/skills/plms-tutor" ~/.pi/agent/skills/plms-tutor
+```
+
+Then start Pi in any directory and ask for a PLMS session (or `/skill:plms-tutor`).
 
 The catalog (`catalog/`) is public. Learner data (the event log) lives outside the repo in `$PLMS_DATA`, default `~/edu/plms-data`.

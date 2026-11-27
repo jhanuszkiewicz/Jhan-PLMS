@@ -1,6 +1,6 @@
 # Jhan-PLMS — plan prac
 
-Stan na 26 listopada 2026. Model danych opisuje [ONTOLOGY.md](ONTOLOGY.md) (v0.2).
+Stan na 27 listopada 2026. Model danych opisuje [ONTOLOGY.md](ONTOLOGY.md) (v0.2).
 
 ## Cel
 
@@ -37,7 +37,8 @@ Osobisty system nauki, który:
 - [x] Kryterium odbioru z etapu 2 sprawdzone na danych syntetycznych (`plms next` w nowej sesji).
 
 ### Etap 2 — tutor w Pi
-- [ ] Protokół tutora (skill): kiedy `start`, `response`, `hint`, `observe`, `recommend`; odczyt `next` na początku sesji.
+- [x] Protokół tutora (skill [`skills/plms-tutor`](../skills/plms-tutor/SKILL.md)): kiedy `start`, `response`, `hint`, `observe`, `recommend`; odczyt `next` na początku sesji. Tutor woła `plms` przez bash (`uv tool install --editable`), skill podlinkowany do `~/.pi/agent/skills`.
+- [ ] Rubryka bez zdradzania rozwiązania: wyjście `plms show` (z `accept`) jest widoczne w TUI — rozważyć osobne polecenie oceny albo zwinięty wynik.
 - [ ] Podpięcie `quiz`, `md-log` i skilla `teach` z [amosblomqvist/learn](https://github.com/amosblomqvist/learn), dostosowanych do zapisu prób.
 - [ ] Zadania otwarte oceniane według rubryki, z zapisem odpowiedzi przed i po podpowiedzi.
 - [ ] Wyniki quizów automatycznie zapisywane jako obserwacje.
@@ -62,6 +63,6 @@ Osobisty system nauki, który:
 ## Otwarte pytania
 
 - Czy `~/edu/plms-data` ma być prywatnym repo git (historia i kopia zapasowa)?
-- Jak tutor w Pi ma wywoływać `plms`: przez bash czy cienkie rozszerzenie z narzędziami.
+- ~~Jak tutor w Pi ma wywoływać `plms`~~ — bash + skill (27.11); rozszerzenie z narzędziami dopiero, jeśli pilotaż pokaże błędy wywołań.
 - Progi opanowania i siła dowodu po różnych podpowiedziach — do ustalenia na danych z pilotażu.
 - Skąd brać zadania: materiały z zajęć, warianty parametryczne, generowanie przez AI.
