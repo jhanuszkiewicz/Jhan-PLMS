@@ -2,3 +2,5 @@
 node_modules/
 __pycache__/
 .venv/
+.claude/worktrees/
+.claude/settings.local.json

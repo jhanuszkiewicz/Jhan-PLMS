@@ -27,6 +27,10 @@ uv run plms status --all
 uv run plms graph
 ```
 
+## Learning in Claude Code
+
+The `tutor` output style turns a Claude Code session into a tutor that explains like Claude chat and saves attempts and conversation insights (questions, unclear concepts, recurring errors) to `~/edu/**/postep.yaml`. Setup and details: [docs/TUTOR.md](docs/TUTOR.md).
+
 ## Tutor in Pi
 
 ```bash
