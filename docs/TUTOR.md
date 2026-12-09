@@ -9,7 +9,7 @@ Claude Code domyślnie dostaje prompt agenta programistycznego: ma działać zwi
 | [`.claude/output-styles/tutor.md`](../.claude/output-styles/tutor.md) | Styl rozmowy (`keep-coding-instructions: false`): intuicja przed formalizmem, krok po kroku, stopniowane podpowiedzi zamiast gotowców, jedno pytanie kontrolne; wzory w LaTeX-u w formie, którą renderuje aplikacja desktop (`\( \)` w zdaniu, `$$ $$` w bloku); zasady oszczędzania kontekstu. Plus protokół zapisu. |
 | [`.claude/skills/zapisz/`](../.claude/skills/zapisz/SKILL.md) | `/zapisz` na koniec sesji: przegląd rozmowy, dopisanie brakujących prób i wniosków, podsumowanie. |
 | [`tools/postep/postep.py`](../tools/postep/postep.py) | Jedyna droga zapisu do `postep.yaml`: `proba`, `wniosek`, `stan`. Zachowuje komentarze i format, waliduje numer zadania i wartości. |
-| [`tools/postep/edu-settings.json`](../tools/postep/edu-settings.json) | Wzór `~/edu/.claude/settings.json`: styl `tutor` domyślnie w `~/edu` i hook `SessionStart`, który na starcie wstrzykuje `postep stan`, i wyłączone konektory claude.ai (mniej narzędzi w kontekście). |
+| [`tools/postep/edu-settings.json`](../tools/postep/edu-settings.json) | Wzór `~/edu/.claude/settings.json`: styl `tutor` domyślnie w `~/edu` i hook `SessionStart`, który na starcie wstrzykuje `postep stan`, hook `PostToolUse` ([`odswiez-dashboard.sh`](../tools/postep/odswiez-dashboard.sh)), który po zapisie w tle przebudowuje dashboard lokalny i publikuje go online, oraz wyłączone konektory claude.ai (mniej narzędzi w kontekście). |
 
 ## Co trafia do danych
 

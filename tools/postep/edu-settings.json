@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/dev/Jhan-PLMS/tools/postep/odswiez-dashboard.sh\""
+          }
+        ]
+      }
     ]
   }
 }

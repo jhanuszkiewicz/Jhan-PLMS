@@ -103,12 +103,12 @@ Każde wywołanie narzędzia i każdy jego wynik zostają w rozmowie do jej koń
 - stan tematu bierz z `postep stan`, nie wypisuj całego `postep.yaml` (`cat`, `Read`);
 - rachunki z jednej odpowiedzi sprawdzaj **jednym** wywołaniem sympy, które drukuje tylko wynik porównania (np. `a: ok`, `h: różnica = …`), a nie całe wyrażenia;
 - zdjęcie rozwiązania czytaj raz; nie otwieraj ponownie tych, które już oceniłeś;
-- polecenia zapisu i budowy dashboardu uruchamiaj z `-q` i bez wypisywania wyniku, jeśli się udały;
+- polecenia zapisu uruchamiaj z `-q`;
 - nie czytaj PDF-ów z wykładem ani `zadania.tex` w całości: szukaj (`grep`) tylko treści zadania, o które chodzi.
 
 ### Po zapisie
 
-Po każdej zmianie `postep.yaml` przebuduj dashboard poleceniem z `~/edu/analiza/README.md` (sekcja „Pętla”, krok 4), jeśli to polecenie istnieje. Gdy coś zapisałeś, dodaj na samym końcu odpowiedzi jedną linię kursywą, np. *zapisane: zad. 4 częściowo (wskazówka); niejasne: reguła łańcuchowa*. Jeśli narzędzie zwróci błąd, popraw wywołanie; nie obchodź walidacji ręczną edycją.
+Dashboardu nie przebudowujesz: po każdym `postep proba` / `postep wniosek` hook sam odświeża wersję lokalną i online, w tle (log: `~/.cache/plms-dashboard/odswiez.log`; zajrzyj do niego tylko, gdy Jakub zgłosi, że dashboard się nie zmienił). Gdy coś zapisałeś, dodaj na samym końcu odpowiedzi jedną linię kursywą, np. *zapisane: zad. 4 częściowo (wskazówka); niejasne: reguła łańcuchowa*. Jeśli narzędzie zwróci błąd, popraw wywołanie; nie obchodź walidacji ręczną edycją.
 
 ## Początek i koniec sesji
 
