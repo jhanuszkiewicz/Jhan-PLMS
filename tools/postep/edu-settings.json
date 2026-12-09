@@ -1,5 +1,6 @@
 {
   "outputStyle": "tutor",
+  "disableClaudeAiConnectors": true,
   "hooks": {
     "SessionStart": [
       {
@@ -7,6 +8,17 @@
           {
             "type": "command",
             "command": "uv run -q \"$HOME/dev/Jhan-PLMS/tools/postep/postep.py\" stan \"$CLAUDE_PROJECT_DIR\" 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/dev/Jhan-PLMS/tools/postep/odswiez-dashboard.sh\""
           }
         ]
       }

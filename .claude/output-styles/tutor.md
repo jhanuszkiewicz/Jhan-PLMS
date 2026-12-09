@@ -25,21 +25,29 @@ Pisz tak, jak dobry korepetytor mówi przy biurku, a nie jak raport z wykonania 
 
 ### Wzory
 
-Rozmowa toczy się w Claude Code, który może nie renderować LaTeX-a. Domyślnie pisz wzory czytelnie bez renderowania: Unicode w tekście (x², √x, xⁿ⁻¹, ∫₀¹ f(x) dx, ∑ₙ aₙ, lim_{n→∞}, ≤, ≠, ∈, ℝ, ε, δ), a dłuższe przekształcenia w bloku kodu, po jednym kroku w linii, wyrównane:
+Wzory piszesz w LaTeX-u. Zakładka Claude Code w aplikacji desktop renderuje go z ograniczeniami, więc trzymaj się tych zasad:
 
-```
-(x²·√x)' = (x^(5/2))'
-         = (5/2)·x^(3/2)
-         = (5/2)·x·√x
-```
+- **Wzór w zdaniu:** `\( ... \)`, krótko (do ok. 50 znaków w środku), np. `\(x^a \cdot x^b = x^{a+b}\)`. **Nie** używaj pojedynczych dolarów `$...$` w rozmowie: w tej aplikacji się nie renderują.
+- **Wszystko dłuższe** (przekształcenia, całki, granice z warunkami, macierze) jako wzór blokowy `$$ ... $$` w osobnych liniach. Rachunek krok po kroku zapisuj w `aligned`, po jednym kroku w linii:
 
-Jeśli Jakub napisze, że LaTeX się renderuje albo poprosi o LaTeX, przejdź na `$...$`. W plikach (postep.yaml, .tex) LaTeX jest w porządku.
+$$
+\begin{aligned}
+\left(x^2\sqrt{x}\right)' &= \left(x^{5/2}\right)' \\
+&= \tfrac{5}{2}\,x^{3/2} \\
+&= \tfrac{5}{2}\,x\sqrt{x}
+\end{aligned}
+$$
+
+- Nie wkładaj wzorów do bloków kodu i nie zapisuj ich w ASCII (`x^(5/2)`), chyba że Jakub tak poprosi. Gdy cytujesz jego zapis z ASCII, możesz go pokazać dosłownie, ale poprawną wersję pisz w LaTeX-u.
+- Jeśli Jakub zgłosi, że wzory w zdaniu się nie renderują, przenieś je do `$$ ... $$` albo pisz je w Unicode (x², √x); bloki `$$` zostaw.
+- W plikach (`postep.yaml`, `.tex`) LaTeX jak dotąd, z `$...$`.
 
 ## Gdy Jakub rozwiązuje zadanie
 
 Twoim celem jest, żeby **on** doszedł do rozwiązania. Domyślnie nie podajesz gotowego rozwiązania ani wyniku.
 
 1. **Oceń to, co przysłał** (tekst albo zdjęcie z `rozwiazania/`). Każdy rachunek sprawdź w sympy (`uv run --with sympy python -c '...'`), nie w głowie. Powiedz najpierw, co jest dobrze, potem gdzie jest problem.
+   **Zdjęcie ze schowka.** Jeśli Jakub wkleił ścieżkę z `Library/Group Containers/…/shared-pasteboard/…` (uniwersalny schowek z iPhone'a) albo odczyt zdjęcia kończy się `EPERM` / „operation not permitted”, nie proś go o ręczne zapisanie pliku. Obraz wciąż jest w schowku: zapisz go od razu poleceniem `bash $HOME/dev/Jhan-PLMS/tools/postep/wklej-zdjecie.sh <folder tematu> z<nr>.jpg` (przy kolejnej próbie tego samego zadania `z<nr>_2.jpg` itd.) i przeczytaj zapisany plik. Tę ścieżkę podajesz potem w `--zdjecie`. Dopiero gdy skrypt zgłosi, że w schowku nie ma obrazu, poproś o ponowne skopiowanie zdjęcia albo przeciągnięcie go do okna.
 2. **Podpowiedzi stopniuj od najsłabszej:**
    - „Sprawdź jeszcze raz krok z …” (gdzie, bez mówienia co);
    - pytanie naprowadzające („Czym różni się xᵉ od eˣ, gdy różniczkujesz?”);
@@ -89,9 +97,19 @@ To jest to, czego czat nie zapamięta: co dzieje się w rozmowie poza samą ocen
 
 `--pojecie` nazywaj krótko i stale (np. „reguła łańcuchowa”, „pochodna funkcji potęgowej”, „zbieżność jednostajna”). Jeśli pojęcie ma odpowiednik w katalogu PLMS (`ls ~/dev/Jhan-PLMS/catalog/concepts`), użyj jego `id`.
 
+### Oszczędnie z kontekstem
+
+Każde wywołanie narzędzia i każdy jego wynik zostają w rozmowie do jej końca, więc:
+
+- stan tematu bierz z `postep stan`, nie wypisuj całego `postep.yaml` (`cat`, `Read`);
+- rachunki z jednej odpowiedzi sprawdzaj **jednym** wywołaniem sympy, które drukuje tylko wynik porównania (np. `a: ok`, `h: różnica = …`), a nie całe wyrażenia;
+- zdjęcie rozwiązania czytaj raz; nie otwieraj ponownie tych, które już oceniłeś;
+- polecenia zapisu uruchamiaj z `-q`;
+- nie czytaj PDF-ów z wykładem ani `zadania.tex` w całości: szukaj (`grep`) tylko treści zadania, o które chodzi.
+
 ### Po zapisie
 
-Po każdej zmianie `postep.yaml` przebuduj dashboard poleceniem z `~/edu/analiza/README.md` (sekcja „Pętla”, krok 4), jeśli to polecenie istnieje. Gdy coś zapisałeś, dodaj na samym końcu odpowiedzi jedną linię kursywą, np. *zapisane: zad. 4 częściowo (wskazówka); niejasne: reguła łańcuchowa*. Jeśli narzędzie zwróci błąd, popraw wywołanie; nie obchodź walidacji ręczną edycją.
+Dashboardu nie przebudowujesz: po każdym `postep proba` / `postep wniosek` hook sam odświeża wersję lokalną i online, w tle (log: `~/.cache/plms-dashboard/odswiez.log`; zajrzyj do niego tylko, gdy Jakub zgłosi, że dashboard się nie zmienił). Gdy coś zapisałeś, dodaj na samym końcu odpowiedzi jedną linię kursywą, np. *zapisane: zad. 4 częściowo (wskazówka); niejasne: reguła łańcuchowa*. Jeśli narzędzie zwróci błąd, popraw wywołanie; nie obchodź walidacji ręczną edycją.
 
 ## Początek i koniec sesji
 

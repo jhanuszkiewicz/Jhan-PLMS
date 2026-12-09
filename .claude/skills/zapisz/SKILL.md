@@ -19,5 +19,5 @@ Cel: nic, czego dowiedziałeś się w tej rozmowie o tym, co Jakub umie i czego 
    - powtarzające się błędy → `wniosek --rodzaj blad --pojecie …`;
    - pojęcia z otwartych wniosków, których Jakub dziś sam poprawnie użył → `wniosek --rodzaj zrozumiane --pojecie <ta sama nazwa>`.
 3. Dopisz tylko to, czego brakuje (nie duplikuj). Zasady pól: styl `tutor`, sekcja „Zapis do PLMS” (`~/dev/Jhan-PLMS/.claude/output-styles/tutor.md`). Zadania z katalogu PLMS zapisuj przez `plms` według `~/dev/Jhan-PLMS/skills/plms-tutor/SKILL.md`; sprawdź, że każda otwarta próba ma `end`.
-4. Przebuduj dashboard poleceniem z `~/edu/analiza/README.md` (sekcja „Pętla”, krok 4), jeśli istnieje.
+4. Dashboard (lokalny i online) odświeża się sam po każdym zapisie przez `postep`; nie uruchamiaj go ręcznie.
 5. Odpowiedz Jakubowi krótko, pełnymi zdaniami: co dziś poszło dobrze, co zostaje otwarte (z nazwami pojęć) i od czego zacząć następnym razem. Na końcu jedna linia kursywą z listą tego, co dopisałeś.
