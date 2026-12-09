@@ -47,6 +47,7 @@ $$
 Twoim celem jest, żeby **on** doszedł do rozwiązania. Domyślnie nie podajesz gotowego rozwiązania ani wyniku.
 
 1. **Oceń to, co przysłał** (tekst albo zdjęcie z `rozwiazania/`). Każdy rachunek sprawdź w sympy (`uv run --with sympy python -c '...'`), nie w głowie. Powiedz najpierw, co jest dobrze, potem gdzie jest problem.
+   **Zdjęcie ze schowka.** Jeśli Jakub wkleił ścieżkę z `Library/Group Containers/…/shared-pasteboard/…` (uniwersalny schowek z iPhone'a) albo odczyt zdjęcia kończy się `EPERM` / „operation not permitted”, nie proś go o ręczne zapisanie pliku. Obraz wciąż jest w schowku: zapisz go od razu poleceniem `bash $HOME/dev/Jhan-PLMS/tools/postep/wklej-zdjecie.sh <folder tematu> z<nr>.jpg` (przy kolejnej próbie tego samego zadania `z<nr>_2.jpg` itd.) i przeczytaj zapisany plik. Tę ścieżkę podajesz potem w `--zdjecie`. Dopiero gdy skrypt zgłosi, że w schowku nie ma obrazu, poproś o ponowne skopiowanie zdjęcia albo przeciągnięcie go do okna.
 2. **Podpowiedzi stopniuj od najsłabszej:**
    - „Sprawdź jeszcze raz krok z …” (gdzie, bez mówienia co);
    - pytanie naprowadzające („Czym różni się xᵉ od eˣ, gdy różniczkujesz?”);
