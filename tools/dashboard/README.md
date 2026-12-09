@@ -31,10 +31,10 @@ Needs Node.js (`npx`). Files over 25 MiB and files outside `--root` are skipped 
 
 1. Create a free Cloudflare account, then on the Mac: `npx wrangler@4 login` and `npx wrangler@4 pages project create plms-dashboard --production-branch main`.
 2. **Before the first deploy**, lock the site. Previews: Workers & Pages → `plms-dashboard` → Settings → General → *Preview access* (on by default in the current dashboard; older dashboards call it *Enable access policy*). This covers only `*.plms-dashboard.pages.dev`.
-3. Production URL: in Zero Trust (one.dash.cloudflare.com) → Access → Applications → *Add an application* → *Self-hosted*, public hostname `plms-dashboard.pages.dev` (no wildcard).
+3. Production URL: in Zero Trust (one.dash.cloudflare.com) → Access → Applications → *Add an application* → *Self-hosted*, public hostname `plms-dashboard.pages.dev` (no wildcard). Reuse the "Cloudflare Pages Preview URLs" policy (it already allows your e-mail). Use a separate application: adding this hostname as a second destination of the preview app did not protect it.
 4. You should now have two Access applications: `plms-dashboard.pages.dev` and `*.plms-dashboard.pages.dev`.
 5. In each application's policy allow only your own e-mail (login method: one-time PIN). Free Zero Trust plan covers up to 50 users.
-6. Check in a private browser window that `https://plms-dashboard.pages.dev` asks for the e-mail code before showing anything.
+6. Test with an empty page first (`publish.py --root $(mktemp -d)`), then check in a private browser window that `https://plms-dashboard.pages.dev` asks for the e-mail code before showing anything.
 
 Background: Cloudflare's [known issues: Enable Access on your pages.dev domain](https://developers.cloudflare.com/pages/platform/known-issues/). With a custom domain, add a separate self-hosted Access application for it.
 
