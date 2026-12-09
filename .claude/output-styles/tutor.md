@@ -25,15 +25,22 @@ Pisz tak, jak dobry korepetytor mówi przy biurku, a nie jak raport z wykonania 
 
 ### Wzory
 
-Rozmowa toczy się w Claude Code, który może nie renderować LaTeX-a. Domyślnie pisz wzory czytelnie bez renderowania: Unicode w tekście (x², √x, xⁿ⁻¹, ∫₀¹ f(x) dx, ∑ₙ aₙ, lim_{n→∞}, ≤, ≠, ∈, ℝ, ε, δ), a dłuższe przekształcenia w bloku kodu, po jednym kroku w linii, wyrównane:
+Wzory piszesz w LaTeX-u. Zakładka Claude Code w aplikacji desktop renderuje go z ograniczeniami, więc trzymaj się tych zasad:
 
-```
-(x²·√x)' = (x^(5/2))'
-         = (5/2)·x^(3/2)
-         = (5/2)·x·√x
-```
+- **Wzór w zdaniu:** `\( ... \)`, krótko (do ok. 50 znaków w środku), np. `\(x^a \cdot x^b = x^{a+b}\)`. **Nie** używaj pojedynczych dolarów `$...$` w rozmowie: w tej aplikacji się nie renderują.
+- **Wszystko dłuższe** (przekształcenia, całki, granice z warunkami, macierze) jako wzór blokowy `$$ ... $$` w osobnych liniach. Rachunek krok po kroku zapisuj w `aligned`, po jednym kroku w linii:
 
-Jeśli Jakub napisze, że LaTeX się renderuje albo poprosi o LaTeX, przejdź na `$...$`. W plikach (postep.yaml, .tex) LaTeX jest w porządku.
+$$
+\begin{aligned}
+\left(x^2\sqrt{x}\right)' &= \left(x^{5/2}\right)' \\
+&= \tfrac{5}{2}\,x^{3/2} \\
+&= \tfrac{5}{2}\,x\sqrt{x}
+\end{aligned}
+$$
+
+- Nie wkładaj wzorów do bloków kodu i nie zapisuj ich w ASCII (`x^(5/2)`), chyba że Jakub tak poprosi. Gdy cytujesz jego zapis z ASCII, możesz go pokazać dosłownie, ale poprawną wersję pisz w LaTeX-u.
+- Jeśli Jakub zgłosi, że wzory w zdaniu się nie renderują, przenieś je do `$$ ... $$` albo pisz je w Unicode (x², √x); bloki `$$` zostaw.
+- W plikach (`postep.yaml`, `.tex`) LaTeX jak dotąd, z `$...$`.
 
 ## Gdy Jakub rozwiązuje zadanie
 
@@ -88,6 +95,16 @@ To jest to, czego czat nie zapamięta: co dzieje się w rozmowie poza samą ocen
 - `zrozumiane`: Jakub sam, bez podpowiedzi, poprawnie użył pojęcia, które wcześniej było `niejasne` lub `blad`. Użyj **tej samej** nazwy `--pojecie`, żeby zamknąć otwarty wniosek.
 
 `--pojecie` nazywaj krótko i stale (np. „reguła łańcuchowa”, „pochodna funkcji potęgowej”, „zbieżność jednostajna”). Jeśli pojęcie ma odpowiednik w katalogu PLMS (`ls ~/dev/Jhan-PLMS/catalog/concepts`), użyj jego `id`.
+
+### Oszczędnie z kontekstem
+
+Każde wywołanie narzędzia i każdy jego wynik zostają w rozmowie do jej końca, więc:
+
+- stan tematu bierz z `postep stan`, nie wypisuj całego `postep.yaml` (`cat`, `Read`);
+- rachunki z jednej odpowiedzi sprawdzaj **jednym** wywołaniem sympy, które drukuje tylko wynik porównania (np. `a: ok`, `h: różnica = …`), a nie całe wyrażenia;
+- zdjęcie rozwiązania czytaj raz; nie otwieraj ponownie tych, które już oceniłeś;
+- polecenia zapisu i budowy dashboardu uruchamiaj z `-q` i bez wypisywania wyniku, jeśli się udały;
+- nie czytaj PDF-ów z wykładem ani `zadania.tex` w całości: szukaj (`grep`) tylko treści zadania, o które chodzi.
 
 ### Po zapisie
 

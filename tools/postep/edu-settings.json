@@ -1,5 +1,6 @@
 {
   "outputStyle": "tutor",
+  "disableClaudeAiConnectors": true,
   "hooks": {
     "SessionStart": [
       {
