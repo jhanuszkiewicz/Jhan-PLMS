@@ -1,0 +1,15 @@
+{
+  "outputStyle": "tutor",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run -q \"$HOME/dev/Jhan-PLMS/tools/postep/postep.py\" stan \"$CLAUDE_PROJECT_DIR\" 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}
